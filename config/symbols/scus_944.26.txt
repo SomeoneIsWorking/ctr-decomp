@@ -86,6 +86,7 @@ LOAD_Callback_Overlay_233 = 0x80031A38; // type:func
 LOAD_HowlSectorChainStart = 0x80032594; // type:func
 LOAD_HowlSectorChainEnd = 0x8003266C; // type:func
 LOAD_HowlCallback = 0x8003254C; // type:func
+GAMEPROG_NewProfile_InsideAdv = 0x80026CB8; // type:func
 LOAD_Hub_ReadFile = 0x80032FFC; // type:func
 LOAD_Hub_SwapNow = 0x80033108; // type:func
 LOAD_Hub_Main = 0x80033318; // type:func

@@ -26,7 +26,7 @@ the port's instant CD (`CdRead` completes at once, its libcd callback is owed un
 | stage 1 | `XA_State != XA_FADING` after `CDSYS_XAPauseRequest` | the music's own fade out (22 fields when leaving level 0x06 for 0x0A, none in the other measured loads) |
 | stage 6 | `Music_AsyncParseBanks` 0x8002DE48 returning 1 | per HOWL bank: `Bank_AssignSpuAddrs` stages 0..3 (`LOAD_HowlSectorChainStart` read, `LOAD_HowlSectorChainEnd` poll, SPU transfer), one stage per iteration; 12-13 iterations for a one-player race |
 | stage 9 | `XA_State == XA_STARTING` | the level's XA music starting |
-| `LOAD_Hub_SwapNow` `0x80033108` | `while (level2 == 0) { LOAD_NextQueuedFile(); VSync(0); }` | hub streaming stall (adventure only; not measured) |
+| `LOAD_Hub_SwapNow` `0x80033108` | `while (level2 == 0) { LOAD_NextQueuedFile(); VSync(0); }` | hub streaming stall (adventure only), see below |
 
 ## Measured loads
 
@@ -36,4 +36,19 @@ the port's instant CD (`CdRead` completes at once, its libcd callback is owed un
 | character select to race (level 0x03) | 33 | 2 |
 | race to race, `warp 6` / `warp 10` (levels 0x06, 0x0A) | 83 (54 flag in, 29 stages) | 1 |
 
+| race to main menu through the pause menu (level 0x27) | 81 (54 flag in, 27 stages) | 1 |
+| adventure: race to hub 0x1A, hub 0x19 to track 0x06, track 0x06 to hub 0x1A | 85, 84, 85 | 1 each |
+
 Evidence for these rows: `psx-crash-team-racing/scratch/load/results.txt`.
+
+## The adventure hub stream
+
+`LOAD_Hub_Main` `0x80033318` runs once per frame (from `MainFrame_ResetDB` `0x80034BBC`) while `Loading.stage`
+(`0x8008D0F8`) is -1. Per driver it reads `Driver.stepFlagSet` (`+0xBC`): bits 4-5 name the hub link the driver stands in
+(1..3) and call `LOAD_Hub_ReadFile` `0x80032FFC` with the connected hub (table at `0x80011180`, three per hub, rows
+`0x19..0x1D`, `3 - activeMempackIndex` as the pack): it clears `gGT.level2` (`+0x164`) and queues the hub's VRAM, LEV and
+PTR files. Bits 6-7 or `gGT.bool_AdvHub_NeedToSwapLEV` (`+0x2574`) call `LOAD_Hub_SwapNow`, which stalls on `level2`.
+`level2` is 0 in a hub when no stream is queued and the neighbour's level pointer once its files are in.
+
+The queue pump (`LOAD_NextQueuedFile`) only takes a file while the XA task word `0x8008D708` is 0, so an XA clip (the
+hub's Aku Aku speech, about 2,300 fields on entry) holds the stream and any swap behind it. That wait is the voice's.
