@@ -16,6 +16,7 @@ ctr-native's.
 | `0x1CE0` | VSync callback count the frame suffix waits on |
 | `0x1D04` | elapsed milliseconds this frame |
 | `0x1D30` | DrawSync pending byte, cleared by `DrawSyncCallback` |
+| `0x2160` | static models by id (`modelPtr[0xE3]`): `0x61` relic, `0x62` trophy, `0x63` key |
 | `0x24EC` | drivers (`drivers[8]`) |
 
 ## Driver
@@ -30,7 +31,24 @@ ctr-native's.
 
 | offset | field |
 |---|---|
+| `0x18` | model |
+| `0x6C` | its thread |
 | `0x74` | per-player draw state (`idpp[0]`): its view first; `+0x78..+0x94` the rotation and translation loaded as GTE R/TR |
+
+## Thread
+
+| offset | field |
+|---|---|
+| `0x2C` | tick function (`funcThTick`) |
+| `0x30` | object |
+| `0x34` | instance |
+
+## Adventure hub counters
+
+`UI_INSTANCE_InitAll` in an adventure hub (game mode bit `0x100000`) births the relic, key and trophy HUD instances
+through `UI_INSTANCE_BirthWithThread` with tick `UI_ThTick_Reward` at HUD slots `0xE`, `0xF`, `0x10`, and keeps no
+pointer to them. `UI_RenderFrame_AdvHub` draws each count with `UI_DrawNumRelic`, `UI_DrawNumKey` and
+`UI_DrawNumTrophy` at the same slots' HUD positions (`+0x70`, `+0x78`, `+0x80` of the HUD layout).
 
 ## RenderBucket_Execute
 
