@@ -20,6 +20,21 @@ disc/BIGFILE.BIG
 Each config carries its file's SHA-1 and splat refuses a mismatch. The overlays are split straight out of
 `BIGFILE.BIG` at their archive offsets; the image set is in `docs/images.md`.
 
+## Progress
+
+Counted by re-harness's `tools/decomp_progress.py` over the split: C is functions written in matched C, by count and by code bytes; named is functions the symbol map names; noted is functions a doc under `docs/` describes.
+
+<!-- progress -->
+| image | functions | C | C (bytes) | named | noted |
+|---|---:|---:|---:|---:|---:|
+| ov226 | 116 | 0.0 % | 0.0 % | 0.9 % | 1.7 % |
+| ov233 | 52 | 0.0 % | 0.0 % | 1.9 % | 5.8 % |
+| scus_944.26 | 1203 | 0.0 % | 0.0 % | 10.6 % | 7.1 % |
+| **all** | **1371** | **0.0 %** | **0.0 %** | **9.4 %** | **6.6 %** |
+
+As of 2026-12-16.
+<!-- /progress -->
+
 ## Split
 
 ```
