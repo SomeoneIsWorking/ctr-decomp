@@ -130,6 +130,25 @@ MEMPACK_PopToState = 0x8003EA08; // type:func
 howl_StopAudio = 0x8002C8A8; // type:func
 ElimBG_Deactivate = 0x80024C08; // type:func
 
+// Saves and menus (ctr-native syms926 names)
+GAMEPROG_AdvPercent = 0x800265C0; // type:func
+GAMEPROG_InitFullMemcard = 0x80026C24; // type:func
+GAMEPROG_SyncGameAndCard = 0x80026D7C; // type:func
+OtherFX_Play = 0x80028468; // type:func
+QueueLoadTrack_GetMenuPtr = 0x80043C04; // type:func
+RECTMENU_ClearInput = 0x80046404; // type:func
+RECTMENU_ProcessInput = 0x80046534; // type:func
+RECTMENU_ProcessState = 0x8004680C; // type:func
+RECTMENU_Show = 0x80046990; // type:func
+RefreshCard_StartMemcardAction = 0x80047198; // type:func
+RefreshCard_StopMemcardAction = 0x800471AC; // type:func
+RefreshCard_GameProgressAndOptions = 0x80047230; // type:func
+SelectProfile_DrawAdvProfile = 0x80047FF8; // type:func
+SelectProfile_ToggleMode = 0x80048E2C; // type:func
+SelectProfile_InitAndDestroy = 0x80048EDC; // type:func
+SelectProfile_InputLogic = 0x80048F0C; // type:func
+SelectProfile_AllProfiles_MenuProc = 0x800490C4; // type:func
+
 // Code sites the port resumes at, returns to or patches
 FlareProjectionReturn = 0x80024CD4; // type:label
 MusicIntroBankLoadReturn = 0x8002DD3C; // type:label
@@ -191,5 +210,21 @@ g_RaceFlagLoadStage = 0x8008D45C;
 g_BoolFirstBoot = 0x8008D0BC;
 g_XaState = 0x8008D708;
 g_GameTracker = 0x80096B20;
+// Saves and menus (docs/saves.md).
+g_MessageScreens = 0x80085B04; // size:0x28
+g_MenuGreenLoadSave = 0x80085B5C; // size:0x2C
+g_MenuFourAdvProfiles = 0x80085B88; // size:0x2C
+g_CharacterIDs = 0x80086E84;
+g_MemcardBuffer = 0x8008D474;
+g_McScreenText = 0x8008D47A;
+g_SaveRowBackup = 0x8008D73C;
+g_LngStrings = 0x8008D878;
+g_SelectProfileState = 0x8008D8F8; // size:0xE
+g_DesiredMenu = 0x8008D924;
+g_AdvProfileIndex = 0x8008D96C;
+g_MemcardAction = 0x8008D978;
+g_GameSave = 0x8008E6E8; // size:0x14BC
+g_AdvProgress = 0x8008FBA4; // size:0x50
+g_ButtonTapPerPlayer = 0x8009A990;
 // Scratchpad: two banks of 30 projected SXY words for RaceFlag_DrawSelf.
 g_RaceFlagScreenBank = 0x1F800000; // absolute:True

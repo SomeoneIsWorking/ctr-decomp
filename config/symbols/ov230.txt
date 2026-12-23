@@ -1,1 +1,8 @@
 // ov230: BIGFILE.BIG entry 230, loaded at 0x800AB9F0.
+MM_Title_MenuUpdate = 0x800ABCAC; // type:func
+MM_MenuProc_Main = 0x800ACFF4; // type:func
+g_RowsMainMenuBasic = 0x800B44E4; // size:0x2A
+g_RowsMainMenuWithScrapbook = 0x800B4510; // size:0x30
+g_MenuMainMenu = 0x800B4540; // size:0x2C
+g_DesiredMenuIndex = 0x800B59E0;
+g_TitleMenuState = 0x800B5A1C;

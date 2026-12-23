@@ -52,6 +52,7 @@ Output goes to `asm/<image>/` and `build/`, both gitignored. splat is pinned in 
 | `config/symbols/<image>.txt` | the symbol map, splat `symbol_addrs` format; overlay configs also read `scus_944.26.txt` |
 | `docs/images.md` | the image set, load slots and segment boundaries |
 | `docs/structures.md` | field offsets of the game structures the port reads |
+| `docs/saves.md` | the save file, the save lists and the main menu |
 | `docs/our-names.md` | the port's earlier names for addresses the map names otherwise |
 | `docs/re-frontier.md` | the ordered RE evidence chain (`re_frontier.py`) |
 | `docs/prior-art.md` | other CTR work, licences and what we take |
