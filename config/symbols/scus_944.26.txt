@@ -155,6 +155,20 @@ SelectProfile_InitAndDestroy = 0x80048EDC; // type:func
 SelectProfile_InputLogic = 0x80048F0C; // type:func
 SelectProfile_AllProfiles_MenuProc = 0x800490C4; // type:func
 
+// Options and pause menu (docs/options.md; ctr-native syms926 names)
+howl_InitGlobals = 0x80029988; // type:func
+howl_VolumeGet = 0x8002B0E0; // type:func
+howl_VolumeSet = 0x8002B130; // type:func
+howl_ModeGet = 0x8002B1F0; // type:func
+howl_ModeSet = 0x8002B1FC; // type:func
+OptionsMenu_TestSound = 0x8002B208; // type:func
+MainFreeze_MenuPtrOptions = 0x80038B5C; // type:func
+MainFreeze_MenuPtrDefault = 0x80039A44; // type:func
+MainFreeze_GetMenuPtr = 0x80039DCC; // type:func
+MainFreeze_IfPressStart = 0x80039E98; // type:func
+RaceConfig_LoadGameOptions = 0x80043C10; // type:func
+RaceConfig_SaveGameOptions = 0x80043D24; // type:func
+
 // Code sites the port resumes at, returns to or patches
 FlareProjectionReturn = 0x80024CD4; // type:label
 MusicIntroBankLoadReturn = 0x8002DD3C; // type:label
@@ -232,5 +246,18 @@ g_MemcardAction = 0x8008D978;
 g_GameSave = 0x8008E6E8; // size:0x14BC
 g_AdvProgress = 0x8008FBA4; // size:0x50
 g_ButtonTapPerPlayer = 0x8009A990;
+// Options and pause menu (docs/options.md).
+g_MenuOptions = 0x80084190; // size:0x2C
+g_AudioEnabled = 0x8008D05C; // size:0x1
+g_OptionSliderPlaying = 0x8008D794;
+g_OptionSliderRow = 0x8008D798;
+g_StoredVolumeActive = 0x8008D79F; // size:0x1
+g_VolumeFX = 0x8008D7AC; // size:0x1
+g_VolumeMusic = 0x8008D7B8; // size:0x1
+g_VolumeVoice = 0x8008D7BC; // size:0x1
+g_Stereo = 0x8008D7CC; // size:0x1
+g_MaskHintState = 0x8008D874; // size:0x2
+g_OptionsLoaded = 0x8008D8F0; // size:0x2
+g_ActiveMenu = 0x8008D908;
 // Scratchpad: two banks of 30 projected SXY words for RaceFlag_DrawSelf.
 g_RaceFlagScreenBank = 0x1F800000; // absolute:True

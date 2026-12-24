@@ -23,7 +23,8 @@ An adventure (`AdvProgress`; the one being played is `g_AdvProgress`):
 | `0x4D` | three bytes no code reads; they are copied with the rest |
 
 `GameSave`: unlock words at `+4`, 18 tracks of `0x124` bytes from `+0xC` (12 score entries, then the ghosts beaten at
-`+0x120`), options at `+0x1494`.
+`+0x120`), options at `+0x1494`
+(`docs/options.md`).
 
 ## The lists (`SelectProfile`)
 
