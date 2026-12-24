@@ -40,3 +40,25 @@ that says it is a NeGcon or a JogCon gets a CONFIGURE ANALOG row, the only way t
 has no OPTIONS row.
 
 `MM_MenuProc_Main` counts the tracker's word `+0x1EDC` down from 900 frames to the demo while no button is held.
+
+## Where a menu's rows are
+
+Most menus are a `RectMenu` (the pause menus, the main menu and its boxes), run by `RECTMENU_ProcessInput(menu)` and drawn
+by `RECTMENU_DrawSelf(menu, x, y, width)` in the game's 512 x 216 screen. The one that is up is `g_ActiveMenu` `0x8008D908`.
+
+| offset | halfwords unless said |
+|---|---|
+| `+0x0` | title's string id, -1 for none |
+| `+0x2`, `+0x4` | x, y; the draw copies them to `+0x16`, `+0x18` |
+| `+0x8` | word of flags: 1 centred on x, 2 centred on y, 4 no input and title and bar hidden (a box behind its child), 0x10 has a child menu, 0x40 only the chosen row is drawn, 0x80 small font |
+| `+0xC` | word: the rows, 6 bytes each: string id (0x8000 set: locked), then the rows up, down, left and right lead to |
+| `+0x10` | word: the procedure a taken row calls |
+| `+0x1A` | the chosen row: the cursor |
+| `+0x20`, `+0x22` | width, height, written by each draw |
+| `+0x24` | word: the child menu |
+
+The chosen row's bar is `x + (centred ? -width / 2 : 0)` wide `width`. Row `n` starts at
+`y + (centred ? -height / 2 : 0) + n * step`, after the title's line and 6 more when there is a title. `step` is the big font's
+line `0x8008236A` + 3, or the small font's `0x8008236C`. A child is drawn relative to its parent.
+
+Track, character and save selection, name entry and the options screen draw themselves and keep a cursor of their own.
